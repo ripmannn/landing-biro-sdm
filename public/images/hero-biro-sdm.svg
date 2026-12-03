@@ -1,0 +1,47 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 960 640" fill="none">
+  <defs>
+    <linearGradient id="bg" x1="0" y1="0" x2="960" y2="640" gradientUnits="userSpaceOnUse">
+      <stop offset="0%" stop-color="#003E75"/>
+      <stop offset="55%" stop-color="#005AA9"/>
+      <stop offset="100%" stop-color="#0C72C9"/>
+    </linearGradient>
+    <linearGradient id="accent1" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0%" stop-color="#6DBE45" stop-opacity="0.35"/>
+      <stop offset="100%" stop-color="#6DBE45" stop-opacity="0.05"/>
+    </linearGradient>
+  </defs>
+  <rect width="960" height="640" rx="28" fill="url(#bg)"/>
+  <circle cx="820" cy="120" r="190" fill="url(#accent1)"/>
+  <circle cx="140" cy="540" r="180" fill="#F58220" fill-opacity="0.14"/>
+  <!-- Stylized Modern Governance & Data Cards -->
+  <rect x="76" y="76" width="808" height="488" rx="24" fill="#FFFFFF" fill-opacity="0.08" stroke="#FFFFFF" stroke-opacity="0.18"/>
+  <rect x="116" y="120" width="230" height="144" rx="18" fill="#FFFFFF" fill-opacity="0.95"/>
+  <rect x="140" y="148" width="44" height="44" rx="12" fill="#005AA9" fill-opacity="0.12"/>
+  <circle cx="162" cy="170" r="11" fill="#005AA9"/>
+  <rect x="140" y="208" width="140" height="14" rx="7" fill="#0F172A"/>
+  <rect x="140" y="232" width="180" height="10" rx="5" fill="#64748B" fill-opacity="0.55"/>
+
+  <rect x="372" y="120" width="230" height="144" rx="18" fill="#FFFFFF" fill-opacity="0.95"/>
+  <rect x="396" y="148" width="44" height="44" rx="12" fill="#6DBE45" fill-opacity="0.18"/>
+  <rect x="410" y="160" width="16" height="20" rx="4" fill="#6DBE45"/>
+  <rect x="396" y="208" width="150" height="14" rx="7" fill="#0F172A"/>
+  <rect x="396" y="232" width="170" height="10" rx="5" fill="#64748B" fill-opacity="0.55"/>
+
+  <rect x="628" y="120" width="216" height="144" rx="18" fill="#FFFFFF" fill-opacity="0.95"/>
+  <rect x="652" y="148" width="44" height="44" rx="12" fill="#F58220" fill-opacity="0.18"/>
+  <circle cx="674" cy="170" r="11" fill="#F58220"/>
+  <rect x="652" y="208" width="130" height="14" rx="7" fill="#0F172A"/>
+  <rect x="652" y="232" width="150" height="10" rx="5" fill="#64748B" fill-opacity="0.55"/>
+
+  <!-- Org & Calendar Preview Panel -->
+  <rect x="116" y="294" width="728" height="226" rx="20" fill="#FFFFFF" fill-opacity="0.96"/>
+  <rect x="148" y="326" width="190" height="18" rx="9" fill="#005AA9"/>
+  <rect x="148" y="362" width="320" height="12" rx="6" fill="#94A3B8" fill-opacity="0.45"/>
+  <rect x="148" y="396" width="110" height="88" rx="14" fill="#EBF4FC" stroke="#BFDDF7"/>
+  <rect x="276" y="396" width="110" height="88" rx="14" fill="#F1F8EC" stroke="#C5E6B3"/>
+  <rect x="404" y="396" width="110" height="88" rx="14" fill="#FFF4E8" stroke="#FCD5AD"/>
+  <rect x="532" y="396" width="280" height="88" rx="14" fill="#F8FAFC" stroke="#E2E8F0"/>
+  <circle cx="576" cy="440" r="22" fill="#005AA9"/>
+  <rect x="616" y="422" width="160" height="12" rx="6" fill="#0F172A"/>
+  <rect x="616" y="446" width="120" height="10" rx="5" fill="#64748B" fill-opacity="0.65"/>
+</svg>
