@@ -77,7 +77,7 @@ export async function getPublicEvents(): Promise<CalendarEvent[]> {
 
   const { data: albumsData } = await supabase
     .from("albums")
-    .select("event_id, slug, photos(id)")
+    .select("event_id, slug, photos!photos_album_id_fkey(id)")
     .eq("status", "published")
     .not("event_id", "is", null);
 
@@ -101,7 +101,7 @@ export async function getPublicAlbums(): Promise<Album[]> {
 
   const { data, error } = await supabase
     .from("albums")
-    .select("*, photos(*), event:events(title)")
+    .select("*, photos!photos_album_id_fkey(*), event:events(title)")
     .eq("status", "published")
     .order("event_date", { ascending: false });
 
@@ -141,7 +141,7 @@ export async function getPublicAlbumBySlug(slug: string): Promise<Album | null> 
 
   const { data, error } = await supabase
     .from("albums")
-    .select("*, photos(*), event:events(title)")
+    .select("*, photos!photos_album_id_fkey(*), event:events(title)")
     .eq("slug", slug)
     .eq("status", "published")
     .single();

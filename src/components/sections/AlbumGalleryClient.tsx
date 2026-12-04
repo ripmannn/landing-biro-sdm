@@ -33,16 +33,16 @@ export function AlbumGalleryClient({
 
   return (
     <>
-      <div className="grid gap-4 sm:grid-cols-2 lg:grid-cols-3">
+      <div className="grid gap-5 sm:grid-cols-2 lg:grid-cols-3">
         {photos.map((photo, idx) => (
           <div
             key={photo.id}
-            className="group relative overflow-hidden rounded-2xl border border-slate-200 bg-white shadow-xs"
+            className="group relative flex flex-col overflow-hidden rounded-3xl border border-slate-200/90 bg-white shadow-[0_2px_10px_rgba(15,23,42,0.04)] transition-all hover:-translate-y-0.5 hover:border-[#005AA9]/40 hover:shadow-md"
           >
             <button
               type="button"
               onClick={() => setIndex(idx)}
-              className="relative block aspect-[3/2] w-full overflow-hidden bg-slate-100 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#005AA9]"
+              className="relative block aspect-[16/10] w-full overflow-hidden bg-slate-100 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#005AA9]"
               aria-label={`Lihat foto ${idx + 1}: ${photo.caption || albumTitle}`}
             >
               <Image
@@ -51,15 +51,15 @@ export function AlbumGalleryClient({
                 fill
                 loading="lazy"
                 sizes="(max-width: 640px) 100vw, (max-width: 1024px) 50vw, 33vw"
-                className="object-cover transition duration-300 group-hover:scale-105"
+                className="object-cover transition duration-500 group-hover:scale-105"
               />
-              <span className="absolute right-3 top-3 inline-flex h-8 w-8 items-center justify-center rounded-full bg-slate-900/65 text-white opacity-0 transition group-hover:opacity-100">
+              <span className="absolute right-3 top-3 inline-flex h-9 w-9 items-center justify-center rounded-full bg-slate-950/70 text-white opacity-0 backdrop-blur-md transition group-hover:opacity-100">
                 <Maximize2 className="h-4 w-4" />
               </span>
             </button>
 
-            <div className="flex items-center justify-between gap-3 p-3.5">
-              <p className="line-clamp-2 text-xs font-medium text-slate-700">
+            <div className="flex flex-1 items-center justify-between gap-3 p-4">
+              <p className="line-clamp-2 text-xs font-semibold leading-relaxed text-slate-700">
                 {photo.caption || `Dokumentasi ${albumTitle} (${idx + 1})`}
               </p>
               <a
@@ -69,7 +69,7 @@ export function AlbumGalleryClient({
                 rel="noopener noreferrer"
                 title="Unduh foto"
                 aria-label={`Unduh foto ${idx + 1}`}
-                className="inline-flex h-8 w-8 shrink-0 items-center justify-center rounded-lg border border-slate-200 text-slate-600 transition hover:border-[#005AA9] hover:text-[#005AA9]"
+                className="inline-flex h-9 w-9 shrink-0 items-center justify-center rounded-xl border border-slate-200 bg-slate-50 text-slate-600 transition hover:border-[#005AA9] hover:bg-[#005AA9] hover:text-white"
               >
                 <Download className="h-4 w-4" />
               </a>

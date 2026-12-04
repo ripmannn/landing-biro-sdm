@@ -273,13 +273,23 @@ create policy "Admins can delete events"
   using (public.is_active_admin());
 
 -- albums policies (US-03: empty albums hidden from public)
+create or replace function public.album_has_photos(target_album_id uuid)
+returns boolean
+language sql
+stable
+security definer
+set search_path = public
+as $$
+  select exists (
+    select 1 from public.photos p where p.album_id = target_album_id
+  );
+$$;
+
 create policy "Public can read non-empty published albums"
   on public.albums for select
   using (
     status = 'published'
-    and exists (
-      select 1 from public.photos p where p.album_id = albums.id
-    )
+    and public.album_has_photos(albums.id)
   );
 
 create policy "Admins can read all albums"

@@ -9,6 +9,7 @@ import idLocale from "@fullcalendar/react/locales/id";
 import classicTheme from "@fullcalendar/react/themes/classic";
 import "@fullcalendar/react/skeleton.css";
 import "@fullcalendar/react/themes/classic/theme.css";
+import "@fullcalendar/react/themes/classic/palette.css";
 import { Plus, Pencil, Trash2, Search, Tag } from "lucide-react";
 import { Button } from "@/components/ui/button";
 import { Input, Select, Textarea } from "@/components/ui/input";
@@ -153,16 +154,30 @@ export function JadwalManager({
       (e.location || "").toLowerCase().includes(search.toLowerCase())
   );
 
-  const calendarEvents = initialEvents.map((evt) => ({
-    id: evt.id,
-    title: evt.status === "draft" ? `[Draf] ${evt.title}` : evt.title,
-    start: evt.start_at,
-    end: evt.end_at ?? undefined,
-    allDay: evt.is_all_day,
-    backgroundColor: evt.category?.color || "#005AA9",
-    borderColor: evt.category?.color || "#005AA9",
-    extendedProps: { raw: evt },
-  }));
+  const calendarEvents = initialEvents.flatMap((evt) => {
+    const color = evt.category?.color || "#005AA9";
+    return [
+      {
+        id: `bg-${evt.id}`,
+        start: evt.start_at.slice(0, 10),
+        end: evt.end_at ? evt.end_at.slice(0, 10) : undefined,
+        allDay: true,
+        display: "background" as const,
+        backgroundColor: color,
+      },
+      {
+        id: evt.id,
+        title: evt.status === "draft" ? `[Draf] ${evt.title}` : evt.title,
+        start: evt.start_at,
+        end: evt.end_at ?? undefined,
+        allDay: evt.is_all_day,
+        backgroundColor: color,
+        borderColor: color,
+        textColor: "#ffffff",
+        extendedProps: { raw: evt, color },
+      },
+    ];
+  });
 
   return (
     <div className="space-y-8">
@@ -188,7 +203,7 @@ export function JadwalManager({
       </div>
 
       {/* Interactive Admin Calendar */}
-      <div className="rounded-2xl border border-slate-200 bg-white p-5 shadow-xs">
+      <div className="fc-bps-wrapper rounded-2xl border border-slate-200 bg-white p-5 shadow-xs">
         <FullCalendar
           plugins={[classicTheme, dayGridPlugin, interactionPlugin]}
           initialView="dayGridMonth"
@@ -200,8 +215,24 @@ export function JadwalManager({
           }}
           height="auto"
           events={calendarEvents}
+          eventContent={(arg) => {
+            if (arg.event.display === "background") return null;
+            const color = (arg.event.extendedProps.color as string) || "#005AA9";
+            return (
+              <div
+                className="flex w-full items-center gap-1.5 overflow-hidden rounded-md px-2 py-0.5 text-[11px] font-bold text-white"
+                style={{ backgroundColor: color }}
+              >
+                <span className="h-1.5 w-1.5 shrink-0 rounded-full bg-white/90" />
+                <span className="truncate">{arg.event.title}</span>
+              </div>
+            );
+          }}
           dateClick={(info) => openCreateModal(info.dateStr.slice(0, 10))}
-          eventClick={(info) => openEditModal(info.event.extendedProps.raw as CalendarEvent)}
+          eventClick={(info) => {
+            if (info.event.display === "background") return;
+            openEditModal(info.event.extendedProps.raw as CalendarEvent);
+          }}
         />
       </div>
 

@@ -39,14 +39,14 @@ export function Dialog({
 
   return (
     <div
-      className="fixed inset-0 z-50 flex items-center justify-center bg-slate-900/60 p-4 backdrop-blur-xs"
+      className="fixed inset-0 z-50 flex items-center justify-center bg-slate-950/55 p-4 backdrop-blur-sm"
       role="dialog"
       aria-modal="true"
       onClick={() => onOpenChange(false)}
     >
       <div
         className={cn(
-          "relative max-h-[90vh] w-full max-w-lg overflow-y-auto rounded-2xl border border-slate-200 bg-white p-6 shadow-2xl",
+          "relative max-h-[90vh] w-full max-w-lg overflow-y-auto rounded-3xl border border-slate-200/90 bg-white p-6 shadow-[0_24px_60px_rgba(15,23,42,0.22)] sm:p-7",
           className
         )}
         onClick={(e) => e.stopPropagation()}
@@ -55,13 +55,15 @@ export function Dialog({
           type="button"
           onClick={() => onOpenChange(false)}
           aria-label="Tutup dialog"
-          className="absolute right-4 top-4 rounded-lg p-1.5 text-slate-400 transition-colors hover:bg-slate-100 hover:text-slate-700"
+          className="absolute right-4 top-4 rounded-xl p-2 text-slate-400 transition-colors hover:bg-slate-100 hover:text-slate-700"
         >
           <X className="h-5 w-5" />
         </button>
         {title && (
-          <div className="mb-4 pr-8">
-            <h2 className="text-xl font-bold text-slate-900">{title}</h2>
+          <div className="mb-5 pr-10">
+            <h2 className="text-xl font-extrabold tracking-tight text-slate-900">
+              {title}
+            </h2>
             {description && (
               <p className="mt-1 text-sm text-slate-600">{description}</p>
             )}

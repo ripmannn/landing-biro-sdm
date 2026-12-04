@@ -18,7 +18,8 @@ export default async function AdminDashboardLayout({
           <div className="border-b border-amber-200 bg-amber-50 px-4 py-2.5 text-xs font-medium text-amber-900 sm:px-8">
             <strong>Mode Pratinjau UI:</strong> Variabel{" "}
             <code className="font-mono">NEXT_PUBLIC_SUPABASE_URL</code> dan{" "}
-            <code className="font-mono">NEXT_PUBLIC_SUPABASE_ANON_KEY</code> belum diisi pada{" "}
+            <code className="font-mono">NEXT_PUBLIC_SUPABASE_PUBLISHABLE_KEY</code> (atau{" "}
+            <code className="font-mono">NEXT_PUBLIC_SUPABASE_ANON_KEY</code>) belum diisi pada{" "}
             <code className="font-mono">.env.local</code>. Operasi tulis ke database dinonaktifkan sampai Supabase terhubung.
           </div>
         )}

@@ -121,7 +121,7 @@ export async function getAdminOverviewData() {
       .order("start_at", { ascending: false }),
     supabase
       .from("albums")
-      .select("*, photos(*), event:events(title)")
+      .select("*, photos!photos_album_id_fkey(*), event:events(title)")
       .order("event_date", { ascending: false }),
     supabase.from("employees").select("*").order("sort_order"),
     supabase.from("contact_persons").select("*").order("sort_order"),

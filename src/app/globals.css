@@ -27,54 +27,55 @@ body {
   background: var(--background);
   color: var(--foreground);
   font-family: var(--font-sans);
+  font-feature-settings: "cv02", "cv03", "cv04", "cv11";
 }
 
-/* FullCalendar custom BPS styling */
-.fc {
-  --fc-border-color: #e2e8f0;
-  --fc-button-bg-color: #005aa9;
-  --fc-button-border-color: #005aa9;
-  --fc-button-hover-bg-color: #004380;
-  --fc-button-hover-border-color: #004380;
-  --fc-button-active-bg-color: #003463;
-  --fc-button-active-border-color: #003463;
-  --fc-today-bg-color: #eff6ff;
-  --fc-event-border-color: transparent;
+/* Subtle institutional grid background utility */
+.bg-grid-slate {
+  background-image: linear-gradient(to right, rgba(15, 23, 42, 0.04) 1px, transparent 1px),
+    linear-gradient(to bottom, rgba(15, 23, 42, 0.04) 1px, transparent 1px);
+  background-size: 32px 32px;
+}
+
+/* FullCalendar v7 Classic Theme Custom BPS Palette */
+:root {
+  --fc-classic-button: #005aa9;
+  --fc-classic-button-border: #005aa9;
+  --fc-classic-button-strong: #004380;
+  --fc-classic-button-strong-border: #004380;
+  --fc-classic-button-outline: #cbd5e1;
+  --fc-classic-button-foreground: #ffffff;
+  --fc-classic-primary: #005aa9;
+  --fc-classic-primary-foreground: #ffffff;
+  --fc-classic-event: #005aa9;
+  --fc-classic-event-contrast: #ffffff;
+  --fc-classic-background-event: #005aa9;
+  --fc-classic-background-event-opacity: 14%;
+  --fc-classic-today: #eff6ff;
+  --fc-classic-highlight: #dbeafe;
+  --fc-classic-border: #e2e8f0;
+  --fc-classic-strong-border: #cbd5e1;
+  --fc-classic-faint: #f8fafc;
+  --fc-classic-muted: #f1f5f9;
+  --fc-classic-foreground: #0f172a;
+  --fc-classic-muted-foreground: #64748b;
+  --fc-classic-faint-foreground: #94a3b8;
+}
+
+.fc-bps-wrapper {
   font-family: var(--font-sans);
 }
 
-.fc .fc-toolbar-title {
-  font-size: 1.125rem;
-  font-weight: 700;
-  color: #0f172a;
+.fc-bps-wrapper .fc-classic-n5m {
+  font-size: 14px;
 }
 
-.fc .fc-button {
-  border-radius: 0.5rem;
-  font-size: 0.875rem;
-  font-weight: 600;
-  padding: 0.45rem 0.85rem;
-  text-transform: capitalize;
+.fc-bps-wrapper button {
+  border-radius: 0.65rem !important;
+  font-weight: 700 !important;
+  transition: all 150ms ease;
 }
 
-.fc .fc-col-header-cell-cushion {
-  padding: 0.6rem 0.25rem;
-  font-size: 0.8125rem;
-  font-weight: 600;
-  color: #475569;
-}
-
-.fc .fc-daygrid-day-number {
-  font-size: 0.8125rem;
-  font-weight: 600;
-  color: #334155;
-  padding: 0.35rem 0.5rem;
-}
-
-.fc .fc-daygrid-event {
-  border-radius: 0.375rem;
-  padding: 2px 6px;
-  font-size: 0.75rem;
-  font-weight: 600;
-  cursor: pointer;
+.fc-bps-wrapper td {
+  transition: background-color 150ms ease;
 }
